@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Credentials
+.env
+.env*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.system_generated/
+*.log
+
+# OS Metadata
+.DS_Store
+Thumbs.db

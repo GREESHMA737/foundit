@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoundIt — Lost something? Someone might have found it.</title>
+  <meta name="description" content="A minimal, premium Lost & Found platform for university campuses and communities. Find what you lost, report what you found.">
+  
+  <!-- Inter Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <!-- Lucide Icons (Local) -->
+  <script src="/js/lucide.js"></script>
+  
+  <!-- Supabase Client (Local) -->
+  <script src="/js/supabase.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="#home" class="logo" id="logo-link">
+        <div class="logo-icon">
+          <i data-lucide="search"></i>
+        </div>
+        <span class="logo-text">Found<span class="accent-text">It</span></span>
+      </a>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <!-- Desktop & Mobile Links -->
+      <nav class="app-nav" id="app-nav">
+        <a href="#home" class="nav-link active" data-route="home">Browse</a>
+        <a href="#report" class="nav-link" data-route="report">Report Item</a>
+        <a href="#my-posts" class="nav-link" data-route="my-posts">My Posts</a>
+        <a href="#my-claims" class="nav-link" data-route="my-claims">My Claims</a>
+        <a href="#profile" class="nav-link" data-route="profile">Profile</a>
+        <a href="#auth" class="nav-btn" id="nav-auth-btn">Log In</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main SPA Content Area -->
+  <main id="app-root" class="app-content">
+    <!-- Dynamically rendered screens are injected here -->
+  </main>
+
+  <!-- Toast Container for Notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Claim Workflows Modal -->
+  <div id="claim-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Claim Request</h3>
+        <button class="modal-close" id="close-claim-modal" aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">
+          Provide a verification message for the owner. Be specific to speed up verification.
+        </p>
+        <form id="claim-form">
+          <input type="hidden" id="claim-item-id">
+          <div class="modal-item-preview">
+            <span class="preview-label">Item:</span>
+            <span id="claim-item-name" class="preview-value">...</span>
+          </div>
+
+          <div class="form-group">
+            <label for="claim-name">Your Name</label>
+            <input type="text" id="claim-name" readonly class="form-input read-only-input">
+          </div>
+
+          <div class="form-group">
+            <label for="claim-email">Your Email</label>
+            <input type="email" id="claim-email" readonly class="form-input read-only-input">
+          </div>
+
+          <div class="form-group">
+            <label for="claim-message">Verification Message</label>
+            <textarea 
+              id="claim-message" 
+              class="form-input" 
+              rows="4" 
+              required 
+              placeholder="Describe something only the real owner would know (e.g. unique scratches, serial numbers, case type, contents inside)."
+            ></textarea>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="cancel-claim-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="submit-claim-btn">Submit Claim</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPA Scripts -->
+  <script src="/js/supabase-client.js?v=12"></script>
+  <script src="/js/api.js?v=12"></script>
+  <script src="/js/ui.js?v=12"></script>
+  <script src="/js/app.js?v=12"></script>
+</body>
+</html>
