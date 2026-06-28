@@ -384,7 +384,7 @@ const UI = (() => {
                 </div>
               ` : `
                 <button class="btn btn-accent btn-block" id="claim-btn">
-                  I Think This Is Mine
+                  ${item.type === 'Lost' ? 'I Found This' : 'I Think This Is Mine'}
                 </button>
               `}
             </div>
