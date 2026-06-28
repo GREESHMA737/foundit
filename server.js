@@ -44,13 +44,17 @@ app.get('*splat', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// Start Express Server
-app.listen(PORT, async () => {
-  console.log(`========================================`);
-  console.log(` FoundIt Server running on port ${PORT}`);
-  console.log(` Local: http://localhost:${PORT}`);
-  console.log(`========================================`);
-  
-  // Verify/create the item-images bucket in Supabase automatically
-  await ensureStorageBucket();
-});
+// Start Express Server locally (bypassed in Netlify serverless environment)
+if (process.env.NETLIFY !== 'true' && !process.env.LAMBDA_TASK_ROOT) {
+  app.listen(PORT, async () => {
+    console.log(`========================================`);
+    console.log(` FoundIt Server running on port ${PORT}`);
+    console.log(` Local: http://localhost:${PORT}`);
+    console.log(`========================================`);
+    
+    // Verify/create the item-images bucket in Supabase automatically
+    await ensureStorageBucket();
+  });
+}
+
+module.exports = app;
